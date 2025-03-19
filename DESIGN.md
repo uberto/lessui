@@ -11,6 +11,11 @@ LESS-UI is a local PDF search web application built with Elixir Phoenix (LiveVie
 - **Role**: Entry point for the application
 - **Description**: Contains the main application module that starts the supervision tree
 
+#### `/lib/less_ui/search.ex`
+- **Role**: Search functionality
+- **Description**: Handles interaction with the external CLI search tool
+- **Status**: Basic implementation with test coverage for success, empty results, errors, and directory-specific searches
+
 #### `/lib/less_ui_web.ex`
 - **Role**: Web-related module definitions
 - **Description**: Defines common imports and aliases for controllers, views, and other web-related modules
@@ -30,10 +35,6 @@ LESS-UI is a local PDF search web application built with Elixir Phoenix (LiveVie
 - **Description**: Displays the "Hello World" message and will be extended to include the search interface
 
 ### Future Components (To Be Implemented)
-
-#### `/lib/less_ui/search.ex` (To be implemented)
-- **Role**: Search functionality
-- **Description**: Will handle interaction with the external CLI search tool
 
 #### `/lib/less_ui_web/live/search_live.ex` (To be implemented)
 - **Role**: Search interface LiveView component
@@ -55,7 +56,8 @@ LESS-UI is a local PDF search web application built with Elixir Phoenix (LiveVie
 ## Development Roadmap
 
 1. ✅ Create basic Phoenix LiveView application with "Hello World"
-2. Implement search functionality with external CLI tool integration
-3. Add PDF viewing capabilities with PDF.js
-4. Implement UI for displaying search results
-5. Add testing for all components
+2. ✅ Implement basic search functionality with test coverage
+3. Implement external CLI tool integration for search
+4. Add PDF viewing capabilities with PDF.js
+5. Implement UI for displaying search results
+6. Add testing for all components
