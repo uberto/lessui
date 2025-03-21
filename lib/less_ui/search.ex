@@ -5,6 +5,9 @@ defmodule LessUi.Search do
 
   @default_documents_path "/path/to/documents"
 
+  # Default search command
+  @default_search_command Path.join([File.cwd!() || ".", "bin", "mock_search.sh"])
+
   @doc """
   Searches for the given query in PDF documents.
   
@@ -32,11 +35,10 @@ defmodule LessUi.Search do
     else
       # Normal execution for non-test environments
       documents_path = directory || Application.get_env(:less_ui, :documents_path, @default_documents_path)
+      search_command = Application.get_env(:less_ui, :search_command, @default_search_command)
       
-      # In production, this would use the real search tool:
-      # "poetry run python -m less.searcher #{documents_path} #{query}"
-      # For now, we use our mock search script
-      case System.cmd(Path.join([File.cwd!(), "bin", "mock_search.sh"]), [documents_path, query]) do
+      # Execute the configured search command
+      case System.cmd(search_command, [documents_path, query]) do
         {output, 0} ->
           {:ok, parse_search_results(output)}
         {error, _} ->

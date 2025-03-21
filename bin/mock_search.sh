@@ -12,8 +12,22 @@ if [ -z "$DOCUMENTS_PATH" ] || [ -z "$QUERY" ]; then
     exit 1
 fi
 
-# Generate a random number of results (1-5)
-NUM_RESULTS=$((RANDOM % 5 + 1))
+# Use query length to determine number of results (for deterministic testing)
+QUERY_LENGTH=${#QUERY}
+
+# If query contains 'empty', return no results
+if [[ "$QUERY" == *empty* ]]; then
+    exit 0
+fi
+
+# If query contains 'error', return an error
+if [[ "$QUERY" == *error* ]]; then
+    echo "Error: Simulated search error" >&2
+    exit 1
+fi
+
+# Generate a number of results (1-3) based on query length
+NUM_RESULTS=$(( (QUERY_LENGTH % 3) + 1 ))
 
 # Sample PDF filenames
 PDF_FILES=("document1.pdf" "report.pdf" "manual.pdf" "guidelines.pdf" "reference.pdf")

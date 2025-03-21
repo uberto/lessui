@@ -8,7 +8,10 @@
 import Config
 
 config :less_ui,
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime],
+  # Search configuration
+  documents_path: System.get_env("LESS_UI_DOCUMENTS_PATH") || "./documents",
+  search_command: System.get_env("LESS_UI_SEARCH_COMMAND") || Path.join([File.cwd!() || ".", "bin", "mock_search.sh"])
 
 # Configures the endpoint
 config :less_ui, LessUiWeb.Endpoint,
