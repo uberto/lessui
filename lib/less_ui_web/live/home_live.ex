@@ -40,9 +40,15 @@ defmodule LessUiWeb.HomeLive do
     # Convert page to integer
     {page_num, _} = Integer.parse(page)
     
+    # Extract filename from the full path
+    filename = Path.basename(file)
+    
+    # Create the URL for the PDF file
+    pdf_url = ~p"/pdf/#{filename}"
+    
     {:noreply, 
      socket
-     |> assign(:selected_pdf, %{file: file, page: page_num})}
+     |> assign(:selected_pdf, %{file: pdf_url, page: page_num})}
   end
 
   @impl true
@@ -160,9 +166,12 @@ defmodule LessUiWeb.HomeLive do
               </button>
             </div>
             <div class="flex-grow p-4 overflow-auto">
-              <!-- PDF.js viewer would be integrated here -->
-              <div class="h-full flex items-center justify-center bg-gray-100 rounded-md">
-                <p class="text-gray-500">PDF Viewer placeholder - would integrate PDF.js here</p>
+              <div id="pdf-viewer" class="pdf-viewer h-full w-full" 
+                   phx-update="ignore" 
+                   phx-hook="PdfViewer" 
+                   data-pdf-url={@selected_pdf.file} 
+                   data-pdf-page={@selected_pdf.page}>
+                <div id="pdf-container" class="h-full w-full bg-gray-100 rounded-md"></div>
               </div>
             </div>
           </div>

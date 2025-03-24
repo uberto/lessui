@@ -18,6 +18,7 @@ defmodule LessUiWeb.Router do
     pipe_through :browser
 
     live "/", HomeLive, :index
+    get "/pdf/:filename", PdfController, :show
   end
 
   # Other scopes may use custom stacks.

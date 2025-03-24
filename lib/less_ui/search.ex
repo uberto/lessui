@@ -3,7 +3,7 @@ defmodule LessUi.Search do
   Provides search functionality for PDF documents using an external CLI tool.
   """
 
-  @default_documents_path "/path/to/documents"
+  @default_documents_path Path.join([File.cwd!() || ".", "documents"])
 
   # Default search command
   @default_search_command Path.join([File.cwd!() || ".", "bin", "mock_search.sh"])
