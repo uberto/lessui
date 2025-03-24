@@ -40,8 +40,8 @@ for i in $(seq 1 $NUM_RESULTS); do
     FILE_INDEX=$((HASH_SUM % ${#PDF_FILES[@]}))
     FILENAME=${PDF_FILES[$FILE_INDEX]}
     
-    # Random page number (1-20)
-    PAGE=$((RANDOM % 20 + 1))
+    # Always use page 1 or 2 to ensure compatibility with test PDFs
+    PAGE=$((RANDOM % 2 + 1))
     
     # Random score (0.70-0.99)
     SCORE=$(awk -v min=70 -v max=99 'BEGIN{srand(); print (min+rand()*(max-min+1))/100}')

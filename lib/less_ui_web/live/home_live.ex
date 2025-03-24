@@ -43,6 +43,9 @@ defmodule LessUiWeb.HomeLive do
     # Extract filename from the full path
     filename = Path.basename(file)
     
+    # Log the PDF request for debugging
+    IO.puts("Viewing PDF: #{filename}, page #{page_num}")
+    
     # Create the URL for the PDF file
     pdf_url = ~p"/pdf/#{filename}"
     
