@@ -6,7 +6,10 @@ LESS-UI is a web application built with Elixir Phoenix (LiveView) that provides 
 
 - Search through PDF documents using text queries
 - Display search results with file information, page numbers, and text snippets
-- View PDFs directly in the browser (coming soon)
+- View PDFs directly in the browser with full navigation controls:
+  - Previous/Next page buttons
+  - Direct page number input
+  - Page count display
 - Configurable search tool and documents path
 
 ## Setup and Configuration
