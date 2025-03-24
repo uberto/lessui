@@ -29,13 +29,15 @@ fi
 # Generate a number of results (1-3) based on query length
 NUM_RESULTS=$(( (QUERY_LENGTH % 3) + 1 ))
 
-# Sample PDF filenames
-PDF_FILES=("document1.pdf" "report.pdf" "manual.pdf" "guidelines.pdf" "reference.pdf")
+# Actual PDF filenames from the documents folder
+PDF_FILES=("design.pdf" "ruleset.pdf" "readme.pdf")
 
 # Generate results
 for i in $(seq 1 $NUM_RESULTS); do
-    # Random file from the list
-    FILE_INDEX=$((RANDOM % ${#PDF_FILES[@]}))
+    # Select a file based on query to make results deterministic
+    # Use a hash of the query to select a file
+    HASH_SUM=$(echo -n "$QUERY$i" | md5sum | tr -d -c 0-9 | cut -c 1-10)
+    FILE_INDEX=$((HASH_SUM % ${#PDF_FILES[@]}))
     FILENAME=${PDF_FILES[$FILE_INDEX]}
     
     # Random page number (1-20)
@@ -48,9 +50,25 @@ for i in $(seq 1 $NUM_RESULTS); do
     echo "[$i] From: $DOCUMENTS_PATH/$FILENAME (Page $PAGE)"
     echo "Score: $SCORE"
     echo "────────────────────────────────────────────────────────────────"
-    echo "This is a sample text snippet that contains the query term \"$QUERY\" with some"
-    echo "surrounding context to show how the search results would appear in the actual"
-    echo "application. The text is generated randomly for testing purposes."
+    
+    # Different text snippets for each PDF file
+    if [[ "$FILENAME" == "design.pdf" ]]; then
+        echo "The design document outlines the architecture and components of the system."
+        echo "When searching for \"$QUERY\", we found relevant sections that describe the"
+        echo "implementation details and design considerations for this feature."
+    elif [[ "$FILENAME" == "ruleset.pdf" ]]; then
+        echo "According to the ruleset documentation, all queries like \"$QUERY\" must follow"
+        echo "the established conventions. This ensures consistency across the application"
+        echo "and maintains the integrity of the search functionality."
+    elif [[ "$FILENAME" == "readme.pdf" ]]; then
+        echo "The README explains how to use the search feature with terms such as \"$QUERY\"."
+        echo "It provides examples and best practices for effective searching and"
+        echo "describes the expected behavior when using different search parameters."
+    else
+        echo "This document contains information related to \"$QUERY\" and provides"
+        echo "context about how this term is used within the application."
+    fi
+    
     echo "────────────────────────────────────────────────────────────────"
     echo ""
 done
