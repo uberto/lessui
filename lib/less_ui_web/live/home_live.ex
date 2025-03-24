@@ -174,6 +174,26 @@ defmodule LessUiWeb.HomeLive do
                    phx-hook="PdfViewer" 
                    data-pdf-url={@selected_pdf.file} 
                    data-pdf-page={@selected_pdf.page}>
+                <div class="flex justify-center items-center space-x-4 mb-4">
+                  <button id="prev-page" class="px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded-md flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                    </svg>
+                    Previous
+                  </button>
+                  <div class="flex items-center">
+                    <span class="mr-2">Page</span>
+                    <input id="page-num" type="number" min="1" value="1" class="w-12 px-2 py-1 border border-gray-300 rounded-md text-center" />
+                    <span class="mx-2">of</span>
+                    <span id="page-count">1</span>
+                  </div>
+                  <button id="next-page" class="px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded-md flex items-center">
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                    </svg>
+                  </button>
+                </div>
                 <div id="pdf-container" class="h-full w-full bg-gray-100 rounded-md"></div>
               </div>
             </div>

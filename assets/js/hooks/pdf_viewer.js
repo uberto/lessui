@@ -3,6 +3,73 @@ const PdfViewer = {
   mounted() {
     // PDF.js is already loaded from our local assets
     this.initPdfViewer();
+    
+    // Set up event listeners for navigation controls
+    this.setupEventListeners();
+  },
+  
+  setupEventListeners() {
+    // Previous page button
+    const prevButton = this.el.querySelector('#prev-page');
+    if (prevButton) {
+      prevButton.addEventListener('click', () => this.changePage(-1));
+    }
+    
+    // Next page button
+    const nextButton = this.el.querySelector('#next-page');
+    if (nextButton) {
+      nextButton.addEventListener('click', () => this.changePage(1));
+    }
+    
+    // Page input field
+    const pageInput = this.el.querySelector('#page-num');
+    const totalPages = this.el.querySelector('#page-count');
+    
+    if (pageInput) {
+      pageInput.addEventListener('change', (e) => {
+        const pageNumber = parseInt(e.target.value, 10);
+        if (!isNaN(pageNumber) && this.pdfDoc && pageNumber >= 1 && pageNumber <= this.pdfDoc.numPages) {
+          this.goToPage(pageNumber);
+        }
+      });
+    }
+  },
+  
+  changePage(offset) {
+    if (!this.pdfDoc || !this.currentPage) return;
+    
+    const newPage = this.currentPage + offset;
+    if (newPage >= 1 && newPage <= this.pdfDoc.numPages) {
+      this.goToPage(newPage);
+    }
+  },
+  
+  goToPage(pageNumber) {
+    if (!this.pdfDoc) return;
+    
+    this.currentPage = pageNumber;
+    
+    // Update page input
+    const pageInput = this.el.querySelector('#page-num');
+    if (pageInput) {
+      pageInput.value = pageNumber;
+    }
+    
+    // Get the container and clear it
+    const container = this.el.querySelector('#pdf-container');
+    if (!container) return;
+    
+    // Create canvas element
+    const canvas = container.querySelector('canvas') || document.createElement('canvas');
+    if (!canvas.parentElement) {
+      canvas.className = 'pdf-canvas';
+      container.innerHTML = '';
+      container.appendChild(canvas);
+    }
+    
+    // Render the specified page
+    console.log('Rendering page:', pageNumber);
+    this.renderPage(canvas, pageNumber);
   },
 
   initPdfViewer() {
@@ -18,6 +85,7 @@ const PdfViewer = {
     // Get PDF URL and page from data attributes
     const pdfUrl = this.el.dataset.pdfUrl;
     const pageNumber = parseInt(this.el.dataset.pdfPage, 10) || 1;
+    this.currentPage = pageNumber;
     
     console.log('PDF Viewer initialized with:', { pdfUrl, pageNumber });
     
@@ -43,18 +111,25 @@ const PdfViewer = {
         console.log('PDF loaded successfully, total pages:', pdfDoc.numPages);
         this.pdfDoc = pdfDoc;
         
+        // Update total pages display
+        const pageCount = this.el.querySelector('#page-count');
+        if (pageCount) {
+          pageCount.textContent = pdfDoc.numPages;
+        }
+        
+        // Update current page input
+        const pageInput = this.el.querySelector('#page-num');
+        if (pageInput) {
+          pageInput.value = pageNumber;
+          pageInput.max = pdfDoc.numPages;
+        }
+        
         // Ensure page number is valid
         const validPageNumber = Math.min(Math.max(1, pageNumber), pdfDoc.numPages);
+        this.currentPage = validPageNumber;
         
-        // Create canvas element
-        const canvas = document.createElement('canvas');
-        canvas.className = 'pdf-canvas';
-        container.innerHTML = '';
-        container.appendChild(canvas);
-        
-        // Render the specified page
-        console.log('Rendering page:', validPageNumber);
-        this.renderPage(canvas, validPageNumber);
+        // Go to the specified page
+        this.goToPage(validPageNumber);
       })
       .catch(error => {
         console.error('Error loading PDF:', error);
