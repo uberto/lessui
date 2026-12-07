@@ -2,6 +2,11 @@
 
 LESS-UI is a web application built with Elixir Phoenix (LiveView) that provides a user-friendly interface for searching through PDF documents using an external CLI search tool. The application allows users to search for text within PDFs and view the PDFs directly in the browser using PDF.js.
 
+## About the book
+
+LESS-UI is one of the examples of the book [*Process Over Magic: Beyond Vibe Coding*](https://pragprog.com/titles/ubaidev/process-over-magic-beyond-vibe-coding/) (Uberto Barbini, The Pragmatic Bookshelf).
+The book follows how this Phoenix LiveView front end for the [LESS](https://github.com/uberto/less) semantic search tool was built with AI coding assistants, including the in-browser PDF viewer.
+
 ## Features
 
 - Search through PDF documents using text queries

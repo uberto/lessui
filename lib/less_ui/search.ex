@@ -10,15 +10,15 @@ defmodule LessUi.Search do
 
   @doc """
   Searches for the given query in PDF documents.
-  
+
   ## Parameters
-  
+
     * `query` - The search query string
     * `directory` - Optional directory path to search in (defaults to configured path)
     * `options` - Additional search options
-  
+
   ## Returns
-  
+
     * `{:ok, results}` - List of search results
     * `{:error, reason}` - Error with reason
   """
@@ -36,7 +36,7 @@ defmodule LessUi.Search do
       # Normal execution for non-test environments
       documents_path = directory || Application.get_env(:less_ui, :documents_path, @default_documents_path)
       search_command = Application.get_env(:less_ui, :search_command, @default_search_command)
-      
+
       # Execute the configured search command
       case System.cmd(search_command, [documents_path, query]) do
         {output, 0} ->
@@ -48,16 +48,16 @@ defmodule LessUi.Search do
   rescue
     e -> {:error, "An unexpected error occurred: #{inspect(e)}"}
   end
-  
+
   @doc """
   Parses the output from the search tool into a structured format.
-  
+
   ## Parameters
-  
+
     * `output` - The raw output string from the search tool
-  
+
   ## Returns
-  
+
     * List of search result maps with keys: file, page, text, score
   """
   @spec parse_search_results(String.t()) :: list(map())
@@ -68,23 +68,23 @@ defmodule LessUi.Search do
     |> Enum.map(&parse_single_result/1)
     |> Enum.filter(&(&1 != nil))
   end
-  
+
   @doc """
   Parses a single search result from the output.
-  
+
   ## Parameters
-  
+
     * `result_text` - The text of a single search result
-  
+
   ## Returns
-  
+
     * Map with keys: file, page, text, score
     * nil if parsing fails
   """
   @spec parse_single_result(String.t()) :: map() | nil
   def parse_single_result(result_text) do
     lines = String.split(result_text, "\n", trim: true)
-    
+
     with [header | rest] <- lines,
          [_, file_and_page] <- Regex.run(~r/\[\d+\] From: (.*)/, header) || [] do
       # Extract file and page number
@@ -92,37 +92,37 @@ defmodule LessUi.Search do
         [_, file, page] -> {file, page}
         _ -> {file_and_page, "1"} # Default to page 1 if not specified
       end
-      
+
       # Extract score
       score_line = Enum.at(rest, 0) || ""
       score = case Regex.run(~r/Score: ([0-9.]+)/, score_line) do
-        [_, score_str] -> 
+        [_, score_str] ->
           {score_val, _} = Float.parse(score_str)
           score_val
         _ -> 0.0 # Default score if not found
       end
-      
+
       # Extract page number
       {page, _} = Integer.parse(page_str)
-      
+
       # Find separator lines
       separator_indices = Enum.with_index(rest)
                           |> Enum.filter(fn {line, _} -> String.contains?(line, "─────") end)
                           |> Enum.map(fn {_, idx} -> idx end)
-      
+
       # Extract text between separators
       text = case separator_indices do
-        [first, last | _] when first < last -> 
+        [first, last | _] when first < last ->
           rest
           |> Enum.slice((first + 1)..(last - 1))
           |> Enum.join("\n")
-        _ -> 
+        _ ->
           # Fallback if separators aren't found
           rest
           |> Enum.drop(1) # Skip score line
           |> Enum.join("\n")
       end
-      
+
       %{
         file: file,
         page: page,
@@ -133,7 +133,7 @@ defmodule LessUi.Search do
       _ -> nil
     end
   end
-  
+
   @doc """
   Returns predefined test results for testing purposes.
   """
@@ -148,7 +148,7 @@ defmodule LessUi.Search do
       }
     ]}
   end
-  
+
   @doc """
   Simulates a search that returns empty results.
   Used for testing the case when no matches are found.
@@ -157,7 +157,7 @@ defmodule LessUi.Search do
   def search_with_empty_results(_query, _directory \\ nil) do
     {:ok, []}
   end
-  
+
   @doc """
   Simulates a search that returns an error.
   Used for testing error handling.
@@ -166,7 +166,7 @@ defmodule LessUi.Search do
   def search_with_error(_query, _directory \\ nil) do
     {:error, "An error occurred during the search operation"}
   end
-  
+
   @doc """
   Simulates a search in a specific directory.
   Used for testing directory-specific searches.
